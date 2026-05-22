@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Property Estimator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --input-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--input-bg);
+            font-size: 16px;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-prediction {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 12px;
+        }
+
+        .btn-prediction:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-prediction:disabled {
+            background-color: var(--text-secondary);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .results-area {
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-color);
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item {
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .result-value-main {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .result-value-secondary {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .loading-text {
+            display: none;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 16px;
+        }
+
+        .error-message {
+            display: none;
+            color: #dc2626;
+            background-color: #fee2e2;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>Property Estimator</h1>
+                <p class="subtitle">Get an instant valuation for your home</p>
+            </header>
+
+            <form id="predictionForm">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <select id="city" name="city" required>
+                        <option value="" disabled selected>Select a city</option>
+                                 <option value="6th of october">6th of October</option>
+                                 <option value="abasiya">Abasiya</option>
+                                 <option value="agami">Agami</option>
+                                 <option value="alexandria">Alexandria</option>
+                                 <option value="ain shams">Ain Shams</option>
+                                 <option value="badr city">Badr City</option>
+                                 <option value="borg al-arab">Borg Al‑Arab</option>
+                                 <option value="cleopatra">Cleopatra</option>
+                                 <option value="dokki">Dokki</option>
+                                 <option value="giza">Giza</option>
+                                 <option value="heliopolis">Heliopolis</option>
+                                 <option value="hurghada">Hurghada</option>
+                                 <option value="maadi">Maadi</option>
+                                 <option value="madinaty">Madinaty</option>
+                                 <option value="mansura">Mansura</option>
+                                 <option value="mokattam">Mokattam</option>
+                                 <option value="nasr city">Nasr City</option>
+                                 <option value="new cairo - el tagamoa">New Cairo - El Tagamoa</option>
+                                 <option value="new capital city">New Capital City</option>
+                                 <option value="new damietta">New Damietta</option>
+                                 <option value="new heliopolis">New Heliopolis</option>
+                                 <option value="obour city">Obour City</option>
+                                 <option value="rehab city">Rehab City</option>
+                                 <option value="roushdy">Roushdy</option>
+                                 <option value="seyouf">Seyouf</option>
+                                 <option value="sheikh zayed">Sheikh Zayed</option>
+                                 <option value="shorouk city">Shorouk City</option>
+                                 <option value="sidi beshr">Sidi Beshr</option>
+                                 <option value="smoha">Smoha</option>
+                                 <option value="zahraa al maadi">Zahraa Al‑Maadi</option>
+                                  <option value="zamalek">Zamalek</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="area">Area (sq meters)</label>
+                    <input type="number" id="area" name="area" placeholder="e.g. 75" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <select id="bedrooms" name="bedrooms" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bathrooms">Bathrooms</label>
+                    <select id="bathrooms" name="bathrooms" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4+</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-prediction" id="submitBtn">Prediction</button>
+            </form>
+
+            <div id="loading" class="loading-text">Calculating...</div>
+            <div id="error" class="error-message">Something went wrong. Please try again.</div>
+
+            <div id="results" class="results-area">
+                <div class="result-item">
+                    <div class="result-label">Estimated Total Price</div>
+                    <div id="totalPrice" class="result-value-main">$0</div>
+                    <div class="result-label">Price per square meter</div>
+                    <div id="pricePerSqm" class="result-value-secondary">$0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <script>
+            const form = document.getElementById('predictionForm');
+            const results = document.getElementById('results');
+            const loading = document.getElementById('loading')
+            const errorBox = document.getElementById('error');
+
+            const totalPriceEl = document.getElementById('totalPrice');
+            const pricePerSqmEl = document.getElementById('pricePerSqm');
+
+            form.addEventListener('submit', async (e) => {
+                 e.preventDefault();
+
+                errorBox.style.display = 'none';
+                 results.style.display = 'none';
+                loading.style.display = 'block';
+
+                 const payload = {
+                        city: form.city.value,
+                        area: Number(form.area.value),
+                        bedrooms: Number(form.bedrooms.value),
+                        bathrooms: Number(form.bathrooms.value)
+    };
+
+                 try {
+                    const res = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                     });
+
+                     const data = await res.json();
+                     console.log("API RESPONSE:", data);   // ✅ مهم
+
+                     if (!data.price_per_sqm || !data.total_price) {
+                     throw new Error("Invalid response format");
+                     }
+
+
+
+        
+                    totalPriceEl.textContent =
+                        new Intl.NumberFormat('en-US', {
+                        style: 'currency',
+                        currency: 'EGP',
+                        maximumFractionDigits: 0
+                       }).format(data.total_price);
+
+                    pricePerSqmEl.textContent =
+                    new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'EGP',
+                    maximumFractionDigits: 0
+                      }).format(data.price_per_sqm);
+
+                    loading.style.display = 'none';
+                    results.style.display = 'block';
+
+                       } catch (err) {
+                     console.error(err);
+                     loading.style.display = 'none';
+                     errorBox.style.display = 'block';
+                     }
+});
+</script>
+
+    
+
+
+</body>
+</html>
